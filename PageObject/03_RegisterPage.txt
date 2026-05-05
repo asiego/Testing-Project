@@ -1,0 +1,104 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+
+Documentation	Test suite for GitLab Register Page
+
+
+
+Pre Condition:	User has internet access and browser. GitLab Sign Up page is accessible.
+Post Condition: User account may be created or appropriate error messages are displayed.	
+Tags: Register, signup
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+
+LoginUrl = https://gitlab.com/users/sign_up
+LoginFirstName = Tester
+LoginLastName = McTester
+LoginUsername = testermctester
+LoginEmail = testuser@example.com
+LoginPassword = TestPassword123
+EmptyPassword =
+InvalidEmail = testuser
+InvalidPassword = empty
+DuplicateEmail = duplicatetester@example.com
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+TC_01 Register with valid data 
+[Precondition] User is on Sign Up page
+[Postcondition] Account is created successfully
+[Data] LoginEmail LoginPassword LoginFirstName LoginLastName LoginUsername
+Step 1: Open browser and navigate to LoginUrl
+Step 2: Enter LoginFirstName and LoginLastName
+Step 3: Enter LoginUsername
+Step 4: Enter email LoginEmail
+Step 5: Enter password LoginPassword
+Step 6: Click "Continue"
+Step 7: Complete CAPTCHA
+Step 8: Verify that account is created successfully
+
+
+TC_02 Register with invalid data
+[Precondition] User is on Sign Up page
+[Postcondition] Appropriate error message is displayed
+[Data] InvalidEmail InvalidPassword LoginFirstName LoginLastName LoginUsername
+Step 1: Open browser and navigate to LoginUrl
+Step 2: Enter LoginFirstName and LoginLastName
+Step 3: Enter LoginUsername
+Step 4: Enter InvalidEmail
+Step 5: Enter InvalidPassword
+Step 6: Click "Continue"
+Step 7: Verify that appropriate invalid data error message is displayed
+
+
+TC_03 Register with empty password
+[Precondition] User is on Sign Up page
+[Postcondition] Appropriate error message is displayed
+[Data] LoginEmail EmptyPassword LoginFirstName LoginLastName LoginUsername
+Step 1: Open browser and navigate to LoginUrl
+Step 2: Enter LoginFirstName and LoginLastName
+Step 3: Enter LoginUsername
+Step 4: Enter LoginEmail
+Step 5: Enter EmptyPassword
+Step 6: Click "Continue"
+Step 7: Verify that appropriate empty password error message is displayed
+
+
+TC_04 Register with duplicate email
+[Precondition] User is on Sign Up page
+[Postcondition] Appropriate error message is displayed
+[Data] DuplicateEmail LoginFirstName LoginLastName LoginPassword LoginUsername
+Step 1: Open browser and navigate to LoginUrl
+Step 2: Enter LoginFirstName and LoginLastName
+Step 3: Enter LoginUsername
+Step 4: Enter DuplicateEmail
+Step 5: Enter LoginPassword
+Step 6: Click "Continue"
+Step 7: Verify that appropriate duplicate email error message is displayed
+
+
+TC_05 Register without CAPTCHA
+[Precondition] User is on Sign Up page
+[Postcondition] Appropriate error message is displayed
+[Data] LoginEmail LoginPassword LoginFirstName LoginLastName LoginUsername
+Step 1: Open browser and navigate to LoginUrl
+Step 2: Enter LoginFirstName and LoginLastName
+Step 3: Enter LoginUsername
+Step 4: Enter email LoginEmail
+Step 5: Enter password LoginPassword
+Step 6: Click "Continue"
+Step 7: Fail the CAPTCHA
+Step 8: Verify that appropriate CAPTCHA failed error message is displayed
+
+
+

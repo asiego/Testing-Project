@@ -1,0 +1,88 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation	Test suite for GitLab Issue Page functionality
+
+
+Precondition: User is logged in and at least one GitLab project already exists.
+Postcondition: Issue is created, updated, deleted, or proper validation message is displayed.
+Tags: issue, CRUD, functionality
+
+
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+ProjectURL = https://gitlab.com/group-slug-here/project-slug-here
+NewIssueURL = https://gitlab.com/group-slug-here/project-slug-here/-/issues/new
+IssueTitle = First Issue
+UpdatedTitle = Updated Issue
+SecondIssue = Second Issue
+IssueDescription = This is a test issue created for testing purposes.
+Empty = 
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+TC_01 Create issue
+[Precondition] User is logges in and a project exists
+[Postcondition] New issue is created successfully
+[Data] IssueTitle IssueDescription
+Step 1: Navigate to NewIssueURL
+Step 2: Click "New issue"
+Step 3: Select a project
+Step 4: Enter IssueTitle
+Step 5: Enter IssueDescription
+Step 6: Click "Create Issue"
+Step 7: Verify that the Issue has been created successfully
+
+
+TC_02 Creating issue without title 
+[Precondition] User is logged in and on new issue page
+[Postcondition] Issue is not created and appropriate error message is displayed
+[Data] NewIssueURL Empty
+Step 1: Navigate to NewIssueURL
+Step 2: Click "New issue"
+Step 3: Select a project
+Step 4: Click "Create issue"
+Step 5: Verify that "A title is required" error message is displayed
+
+
+TC_03 
+[Precondition] User is logged in and atleast one issue already exists
+[Postcondition] Issue title is updated successfully
+[Data] UpdatedTitle
+Step 1: Navigate to your project
+Step 2: Click "Work items"
+Step 3: Choose issue
+Step 4: Click "Edit"
+Step 5: Enter UpdatedTitle
+Step 6: Click "Save changes"
+Step 7: Verify that the title updates and is displayed successfully
+
+TC_04 Create second issue with previous updated name
+[Precondition] First issue title has been updated
+[Postcondition] Second issue is created successfully
+[Data] SecondIssue IssueDescription NewIssueURL
+Step 1: Navigate to NewIssueURL
+Step 2: Enter SecondIssue
+Step 3: Enter IssueDescription
+Step 4: Click "Create issue"
+Step 5: Verify that the second issue is created successfully
+
+
+TC_05 Delete first issue
+[Precondition] At least one issue already exists
+[Postcondition] Issue is deleted successfully
+[Data] IssueTitle
+Step 1: Open First Issue
+Step 2: Click the three dots icon   
+Step 3: Click delete issue
+Step 4: Confirm deletion
+Step 5: Verify issue is deleted or no longer visible in issue list

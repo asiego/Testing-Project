@@ -1,0 +1,89 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+Documentation	Test suite for GitLab Project Page functionality
+
+
+Pre Condition	User has a registered GitLab account and has logged in. GitLab project pase is available.
+Post Condition	Project is created, updated, deleted or appropriate error message is displayed.
+Tags: Project, create-project, functionality, UI
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+ProjectURL = https://gitlab.com/projects/new
+BlankProjectURL = https://gitlab.com/projects/new#blank_project
+TemplateProjectURL = https://gitlab.com/projects/new#create_from_template
+ProjectName = First Project
+DuplicateName = First Project
+UpdatedName = Updated Project
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+TC_01 Create a blank project successfully
+[Precondition] User is logged in and on the new project page
+[Postcondition] Blank project is created successfully
+[Data] ProjectName BlankProjectURL
+Step 1: Open browser and navigate to ProjectURL
+Step 2: Click "Create a project"
+Step 3: Click "Create blank project"
+Step 4: Enter ProjectName
+Step 5: Select project visibility
+Step 6: Click "Create project"
+Step 7: Verify success message: Project "First project" was successfully created.
+
+
+TC_02 Create a project with duplicate name
+[Precondition] A project with the same name has already been created
+[Postcondition] Appropriate error message is displayed
+[Data] DuplicateName ProjectURL
+Step 1: Navigate to ProjectURL
+Step 2: Click "Create a project"
+Step 3: Click "Create blank project"
+Step 4: Enter DuplicateName
+Step 5: Click "Create project"
+Step 6: Verify that appropriate error message is displayed
+
+
+TC_03 Create a project from template
+[Precondition] User is logged in and at the project template page
+[Postcondition] Template project is created successfully
+[Data] ProjectName TemplateProjectURL
+Step 1: Navigate to TemplateProjectURL
+Step 2: Select an available project template
+Step 3: Enter ProjectName
+Step 4: Click "Create project"
+Step 5: Verify that project is created from template successfully
+
+
+TC_04 Updating a template project name
+[Precondition] Project has already been created from a template
+[Postcondition] Project name updates successfully
+[Data] UpdatedName TemplateProjectURL
+Step 1: Open existing template project
+Step 2: Open project settings
+Step 3: Click "General" from settings
+Step 4: Update name to UpdatedName
+Step 5: Save changes
+Step 6: Verify that updated name is displayed
+
+
+TC_05 Deleting a template project
+[Precondition] Project has already been created from a template
+[Postcondition] Project deletes successfully
+[Data] TemplateProjectURL
+Step 1: Open existing template project
+Step 2: Open project settings
+Step 3: Click "General" from settings
+Step 4: Click "Delete" 
+Step 5: Verify the deletion
+Step 6: Verify that project has been deleted successfully
+
+
